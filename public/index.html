@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Phone</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color-scheme:dark;background:#111;color:#eee}body{max-width:1000px;margin:0 auto;padding:32px 18px}h1{margin-bottom:4px}.muted{color:#aaa}.card{border:1px solid #333;border-radius:14px;padding:18px;margin:18px 0;background:#181818}input,button,textarea{font:inherit;border-radius:8px;border:1px solid #444;background:#222;color:#eee;padding:10px}button{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #333;padding:10px 6px;vertical-align:top}pre{white-space:pre-wrap}.pill{display:inline-block;border:1px solid #444;border-radius:999px;padding:2px 8px;font-size:12px}.call{cursor:pointer}.call:hover{background:#202020}dialog{width:min(850px,92vw);background:#181818;color:#eee;border:1px solid #444;border-radius:14px}dialog::backdrop{background:#000a}
+  </style>
+</head>
+<body>
+  <h1>AI Phone</h1>
+  <div class="muted">Caller names, greeting delays, recordings, transcripts and summaries.</div>
+
+  <section class="card">
+    <h2>Known callers</h2>
+    <form id="contactForm" class="grid">
+      <input id="phone" placeholder="+14795551234" required />
+      <input id="name" placeholder="Name" required />
+      <input id="delay" type="number" min="0" max="60" value="7" placeholder="Greeting delay" />
+      <input id="greeting" placeholder="Optional custom greeting" />
+      <button>Add / update</button>
+    </form>
+    <div id="contacts"></div>
+  </section>
+
+  <section class="card">
+    <h2>Call history</h2>
+    <div id="calls">Loading…</div>
+  </section>
+
+  <dialog id="callDialog">
+    <button onclick="callDialog.close()">Close</button>
+    <div id="callDetail"></div>
+  </dialog>
+
+<script src="/admin/app.js"></script>
+</body>
+</html>
